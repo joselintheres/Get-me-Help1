@@ -1,0 +1,33 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body><form action="" method="get"><table width="394" border="1">
+  <tr>
+    <td width="15"><h3>#</h3></td>
+    <td width="128">Product name</td>
+    <td width="57">Image</td>
+    <td width="34">Qty</td>
+    <td width="51">Price</td>
+    <td width="69">&nbsp;</td>
+  </tr>
+    {% for i in data %}
+  <tr>
+    <td>{{ forloop.counter }}</td>
+    <td>{{ i.PRODUCT }}</td>
+    <td>{{ i.image }}</td>
+    <td>{{ i.qty }}</td>
+    <td>{{ i.price}}</td>
+      <td>{{  }}</td>
+    <td><p><a href="#">Edit</a></p>
+      <p><a href="#">Remove</a><br>
+      </p></td>
+  </tr>
+    {% endfor %}
+</table>
+</form>
+</body>
+</html>

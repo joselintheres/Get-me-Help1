@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body><form action="" method="get"></form><table align="center" width="500" border="1">
+  <tr>
+    <td width="13">#</td>
+    <td width="96">Username</td>
+    <td width="6">Email</td>
+    <td width="18">Product</td>
+    <td width="8">Image</td>
+    <td width="25">Review</td>
+    <td width="27">Rating</td>
+    <td width="38">Date</td>
+  </tr>
+     {% for i in data %}
+  <tr>
+    <td>{{forloop.counter}}</td>
+      <td>{{ i.USER.name }}</td>
+      <td>{{ i.USER.email }}</td>
+      <td>{{ i.PRODUCT_STOCK.PRODUCT.name }}</td>
+      <td><img src="{{ i.PRODUCT_STOCK.PRODUCT.photo }}" width="100px" height="100px"> </td>
+    <td>{{ i.review }}</td>
+    <td>&nbsp;{{ i.rating }}</td>
+    <td>{{ i.date }}</td>
+    <td>&nbsp;</td>
+  </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

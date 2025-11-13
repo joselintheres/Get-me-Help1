@@ -1,0 +1,148 @@
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form id="form1" name="form1" method="post" action="/shopregister_post" enctype="multipart/form-data">
+  <table align="center" width="800" border="5">
+    <tr align="center">
+      <td width="59">Name</td>
+      <td colspan="2"><label for="textfield"></label>
+      <input type="text" name="textfield" id="textfield" /></td>
+    </tr>
+    <tr align="center">
+      <td>Email</td>
+      <td colspan="2"><label for="textfield2"></label>
+      <input type="email" name="textfield2" id="textfield2" /></td>
+    </tr>
+    <tr align="center" >
+      <td>Phone</td>
+      <td colspan="2"><label for="textfield3"></label>
+      <input type="number" name="textfield3" id="textfield3" /></td>
+    </tr>
+    <tr align="center">
+      <td>Choose</td>
+      <td colspan="2"><p>
+        <label>
+          <input type="radio" name="RadioGroup1" value="Hospital" id="RadioGroup1_0" />
+          Hospital</label>
+        <br />
+        <label>
+          <input type="radio" name="RadioGroup1" value="Shop" id="RadioGroup1_1" />
+          Shop</label>
+        <br />
+        <label>
+          <input type="radio" name="RadioGroup1" value="Mechanic" id="RadioGroup1_2" />
+          Mechanic</label>
+        <br />
+        <label>
+          <input type="radio" name="RadioGroup1" value="Fuelprovider" id="RadioGroup1_3" />
+          Fuelprovider</label>
+        <br />
+      </p>        <label for="radio2"></label></td>
+    </tr>
+    <tr align="center">
+      <td>Location</td>
+      <td width="58"><label for="textfield4"></label>
+          <div id="map" style="height: 300px; width: 100%; border-radius: 10px; margin-bottom: 10px;"></div>
+      <input type="text" name="textfield4" id="latitude" />
+      <input type="text" name="textfield5" id="longitude" /></td>
+    </tr>
+    <tr align="center">
+      <td>Proof</td>
+      <td colspan="2"><label for="textfield6"></label>
+      <input type="file" name="textfield6" id="textfield6" /></td>
+    </tr>
+    <tr align="center">
+      <td>Password</td>
+      <td colspan="2"><label for="textfield7"></label>
+      <input type="password" name="textfield7" id="textfield7" /></td>
+    </tr>
+    <tr align="center">
+      <td height="65">Confirm Password</td>
+      <td colspan="2"><label for="textfield8"></label>
+      <input type="password" name="textfield8" id="textfield8" /></td>
+    </tr>
+     <tr align="center">
+      <td align="center" height="90" colspan="5"><input type="submit" name="button" id="button" value="Register" /></td>
+    </tr>
+  </table>
+</form>
+
+
+<script>
+  let map, marker;
+
+  function initMap() {
+    // Default location (Kannur, Kerala fallback)
+    const defaultLocation = { lat: 11.868536, lng: 75.363197 };
+
+    map = new google.maps.Map(document.getElementById("map"), {
+      center: defaultLocation,
+      zoom: 14,  // default zoom
+    });
+
+    marker = new google.maps.Marker({
+      position: defaultLocation,
+      map: map,
+      draggable: true,
+    });
+
+    // Try to get current location
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        function (position) {
+          const currentLocation = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          };
+
+          map.setCenter(currentLocation);
+          map.setZoom(17);  // ✅ zoom closer to current location
+          marker.setPosition(currentLocation);
+
+          // Update hidden fields
+          document.getElementById("latitude").value = currentLocation.lat;
+          document.getElementById("longitude").value = currentLocation.lng;
+        },
+        function () {
+          // If user denies location, use default
+          document.getElementById("latitude").value = defaultLocation.lat;
+          document.getElementById("longitude").value = defaultLocation.lng;
+        }
+      );
+    } else {
+      // Browser doesn’t support Geolocation
+      document.getElementById("latitude").value = defaultLocation.lat;
+      document.getElementById("longitude").value = defaultLocation.lng;
+    }
+
+    // Update hidden fields on marker drag
+    google.maps.event.addListener(marker, 'dragend', function (event) {
+      document.getElementById("latitude").value = event.latLng.lat();
+      document.getElementById("longitude").value = event.latLng.lng();
+    });
+
+    // Update hidden fields on map click
+    map.addListener("click", (e) => {
+      placeMarker(e.latLng);
+    });
+  }
+
+  function placeMarker(location) {
+    marker.setPosition(location);
+    document.getElementById("latitude").value = location.lat();
+    document.getElementById("longitude").value = location.lng();
+  }
+</script>
+
+<!-- Load Google Maps API -->
+<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyC6v5-2uaq_wusHDktM9ILcqIrlPtnZgEk&callback=initMap"
+        async defer></script>
+</body>
+</html>
